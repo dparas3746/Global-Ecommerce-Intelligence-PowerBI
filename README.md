@@ -47,7 +47,7 @@ The row count reflects the workbook's declared used range (A1:BJ1000124), not a 
 
 The PBIX report definition identifies `Sheet1`, `FactSales` and `DimDate` in its saved model diagram. Visuals primarily reference FactSales, and time-series visuals reference DimDate. Relationship keys, cardinality, active status and exact DAX expressions are not verified because the proprietary compressed semantic model was not opened in Power BI Desktop. The internship report describes a fuller star-schema design and CSV ingestion, but these are not presented as confirmed features of the supplied PBIX.
 
-See [model and data preparation](Documentation/Model_and_Data_Preparation.md) and [DAX and KPI inventory](Documentation/DAX_and_KPIs.md).
+See [model and data preparation](Documentation/Model_and_Data_Preparation.md) and [DAX and KPI inventory](Documentation/DAX_and_KPIs.md). For the exact formulas and M-query verification workflow, see the [Power BI verification guide](Documentation/Power_BI_Verification_Guide.md) and [metadata inspection queries](Documentation/Semantic_Model_Metadata_Export.dax).
 
 ## Dashboard pages
 
@@ -119,7 +119,9 @@ Global-Ecommerce-Intelligence-PowerBI/
 │   ├── Data_Dictionary.md
 │   ├── Model_and_Data_Preparation.md
 │   ├── DAX_and_KPIs.md
-│   └── Dashboard_and_Insights.md
+│   ├── Dashboard_and_Insights.md
+│   ├── Power_BI_Verification_Guide.md
+│   └── Semantic_Model_Metadata_Export.dax
 └── Screenshots/
     ├── 01-executive-overview.webp
     ├── 02-customer-analytics.webp

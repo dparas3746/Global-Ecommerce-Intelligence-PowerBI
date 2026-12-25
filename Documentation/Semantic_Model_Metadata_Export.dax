@@ -1,0 +1,37 @@
+// Metadata inspection queries for Power BI Desktop.
+// Run one EVALUATE block at a time in DAX Query View.
+// These read model metadata, not transaction rows.
+// They do not define, replace, or modify project measures.
+
+// 1. Measures, including their actual DAX expressions and formatting.
+EVALUATE
+    SELECTCOLUMNS(
+        INFO.VIEW.MEASURES(),
+        "Table", [Table],
+        "Measure", [Name],
+        "Expression", [Expression],
+        "Format", [FormatString],
+        "Hidden", [IsHidden],
+        "State", [State]
+    )
+ORDER BY [Table], [Measure]
+
+// 2. Calculated columns and their actual DAX expressions.
+EVALUATE
+    SELECTCOLUMNS(
+        FILTER(INFO.VIEW.COLUMNS(), NOT ISBLANK([Expression])),
+        "Table", [Table],
+        "Column", [Name],
+        "Expression", [Expression],
+        "Data type", [DataType],
+        "Format", [FormatString]
+    )
+ORDER BY [Table], [Column]
+
+// 3. Relationship metadata: keys, cardinality and direction.
+EVALUATE
+    INFO.VIEW.RELATIONSHIPS()
+
+// 4. Table metadata.
+EVALUATE
+    INFO.VIEW.TABLES()
