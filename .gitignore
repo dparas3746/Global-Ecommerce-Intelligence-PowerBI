@@ -1,0 +1,18 @@
+# Keep original data and binary reports out of the first commit until cleared.
+*.pbix
+*.xlsx
+*.xls
+*.csv
+*.docx
+# Credentials and local caches
+.env
+.env.*
+!.env.example
+*.tmp
+*.bak
+~$*
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.pbi/
